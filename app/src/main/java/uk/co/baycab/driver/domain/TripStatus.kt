@@ -1,5 +1,8 @@
 package uk.co.baycab.driver.domain
 
+import androidx.annotation.StringRes
+import uk.co.baycab.driver.R
+
 enum class TripStatus(val apiValue: String) {
     Requested("requested"),
     Matching("matching"),
@@ -11,18 +14,6 @@ enum class TripStatus(val apiValue: String) {
     Unknown("unknown");
 
     val isTerminal: Boolean get() = this == Completed || this == Cancelled
-
-    val driverLabel: String
-        get() = when (this) {
-            Requested -> "New request"
-            Matching -> "Matching"
-            Assigned -> "Assigned — head to pickup"
-            EnRoute -> "En route to pickup"
-            InProgress -> "Trip in progress"
-            Completed -> "Completed"
-            Cancelled -> "Cancelled"
-            Unknown -> "Updating"
-        }
 
     companion object {
         fun from(value: String?): TripStatus =
@@ -37,10 +28,23 @@ fun nextDriverTransition(status: TripStatus): TripStatus? = when (status) {
     else -> null
 }
 
-fun driverTransitionButtonLabel(status: TripStatus): String? = when (status) {
-    TripStatus.Assigned -> "On my way to pickup"
-    TripStatus.EnRoute -> "Passenger picked up"
-    TripStatus.InProgress -> "Complete trip"
+@StringRes
+fun tripStatusLabelRes(status: TripStatus): Int = when (status) {
+    TripStatus.Requested -> R.string.status_new_request
+    TripStatus.Matching -> R.string.status_matching
+    TripStatus.Assigned -> R.string.status_assigned_active
+    TripStatus.EnRoute -> R.string.status_en_route_active
+    TripStatus.InProgress -> R.string.status_in_progress_active
+    TripStatus.Completed -> R.string.status_completed
+    TripStatus.Cancelled -> R.string.status_cancelled
+    TripStatus.Unknown -> R.string.status_updating
+}
+
+@StringRes
+fun driverActionLabelRes(status: TripStatus): Int? = when (status) {
+    TripStatus.Assigned -> R.string.action_on_my_way_pickup
+    TripStatus.EnRoute -> R.string.action_passenger_picked_up
+    TripStatus.InProgress -> R.string.action_complete_trip
     else -> null
 }
 

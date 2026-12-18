@@ -35,7 +35,7 @@ class AuthViewModel(
         val email = _state.value.email
         val password = _state.value.password
         if (email.isBlank() || password.isBlank()) {
-            _state.update { it.copy(error = "Enter your email and password.") }
+            _state.update { it.copy(error = "Enter your email and password.") } // matches R.string.error_enter_credentials
             return
         }
         viewModelScope.launch {

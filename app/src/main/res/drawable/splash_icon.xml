@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash icon for core-splashscreen: the full BayCabMark (lime rounded square, ink waves) at 120dp inside the 288dp canvas, inside the 192dp visible circle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp" android:height="288dp" android:viewportWidth="288" android:viewportHeight="288">
+  <group android:scaleX="3" android:scaleY="3" android:translateX="84" android:translateY="84">
+    <path android:fillColor="#34E87C" android:pathData="M12,0 h16 a12,12 0 0 1 12,12 v16 a12,12 0 0 1 -12,12 h-16 a12,12 0 0 1 -12,-12 v-16 a12,12 0 0 1 12,-12 z"/>
+    <path android:pathData="M11 25.5c3.2-1.8 5.4-4.4 8.8-4.4 2.6 0 4.1 1.2 6.2 1.2 2.4 0 3.8-1.1 5-2.3" android:strokeColor="#07140F" android:strokeWidth="2.4" android:strokeLineCap="round" android:fillColor="#00000000"/>
+    <path android:pathData="M11 19.2c3.2-1.8 5.4-4.4 8.8-4.4 2.6 0 4.1 1.2 6.2 1.2 2.4 0 3.8-1.1 5-2.3" android:strokeColor="#07140F" android:strokeWidth="2.4" android:strokeLineCap="round" android:fillColor="#00000000"/>
+    <path android:pathData="M25.3,12.2a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0Z" android:fillColor="#07140F"/>
+  </group>
+</vector>
