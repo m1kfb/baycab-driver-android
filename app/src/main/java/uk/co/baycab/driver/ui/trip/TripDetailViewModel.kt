@@ -12,7 +12,7 @@ import uk.co.baycab.driver.data.model.TripDto
 import uk.co.baycab.driver.data.repository.DriverRepository
 import uk.co.baycab.driver.domain.PlaceSummary
 import uk.co.baycab.driver.domain.TripStatus
-import uk.co.baycab.driver.domain.driverTransitionButtonLabel
+import uk.co.baycab.driver.domain.driverActionLabelRes
 import uk.co.baycab.driver.domain.isTripOffer
 import uk.co.baycab.driver.domain.nextDriverTransition
 
@@ -28,7 +28,7 @@ data class TripDetailUiState(
     val canDecline: Boolean get() =
         trip?.driverProfileId == driverProfileId && status == TripStatus.Assigned
     val nextTransition: TripStatus? get() = nextDriverTransition(status)
-    val actionLabel: String? get() = driverTransitionButtonLabel(status)
+    val actionLabelRes: Int? get() = driverActionLabelRes(status)
     val pickup: PlaceSummary? get() = trip?.pickup?.let {
         PlaceSummary.from(it.address, it.postcode, it.lat, it.lng)
     }

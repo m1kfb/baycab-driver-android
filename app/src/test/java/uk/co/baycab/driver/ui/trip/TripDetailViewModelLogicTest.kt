@@ -6,6 +6,7 @@ import org.junit.Test
 import uk.co.baycab.driver.data.model.PlaceDto
 import uk.co.baycab.driver.data.model.TripDto
 import uk.co.baycab.driver.domain.TripStatus
+import uk.co.baycab.driver.domain.driverActionLabelRes
 
 class TripDetailViewModelLogicTest {
     @Test
@@ -30,6 +31,6 @@ class TripDetailViewModelLogicTest {
             driverProfileId = 9,
         )
         assertEquals(TripStatus.EnRoute, active.nextTransition)
-        assertEquals("On my way to pickup", active.actionLabel)
+        assertEquals(driverActionLabelRes(TripStatus.Assigned), active.actionLabelRes)
     }
 }

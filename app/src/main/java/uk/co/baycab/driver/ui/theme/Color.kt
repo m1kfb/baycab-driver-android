@@ -37,15 +37,6 @@ val BayOnErrorContainerDark = Color(0xFFFFDAD6)
 val BaySurfaceLow = Color(0xFFF7FDF9)
 val BayPlateYellow = Color(0xFFFFD21F)
 
-// ---- Legacy aliases so the current screens keep compiling during migration (delete in PR 3 once no screen uses them) ----
-@Deprecated("Placeholder palette. Use BayForest.") val BayNavy = BayForest
-@Deprecated("Placeholder palette. Use BayGreenDeep.") val BayTeal = BayGreenDeep
-@Deprecated("Placeholder palette. Use BayMoss.") val BayTealDeep = BayMoss
-@Deprecated("Placeholder palette. Use BayMist.") val BaySand = BayMist
-@Deprecated("Placeholder palette. Use BayLime.") val BayAmber = BayLime
-@Deprecated("Placeholder palette. Use BayErrorLight / colorScheme.error.") val BayDanger = BayErrorLight
-@Deprecated("Placeholder palette. Use MaterialTheme.bay.success.") val BaySuccess = BayGreenDeep
-
 /** NEW: replaces the navy-to-teal auth gradient. Dark brand backdrop for sign-in. */
 val ScreenGradient = Brush.verticalGradient(colors = listOf(BayForest, BayInk))
 

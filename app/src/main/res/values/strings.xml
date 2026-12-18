@@ -1,4 +1,125 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Bay Lime copy. Wording tagged WEB in spec.md matches the website; the rest is NEW. -->
 <resources>
-    <string name="app_name">BayCab Driver</string>
+    <string name="app_name" translatable="false">BayCab Driver</string>
+    <string name="auth_title">Driver sign in</string>
+    <string name="auth_sub">Use the account your BayCab office gave you.</string>
+    <string name="auth_help" formatted="true">Need help? Contact your BayCab office: %1$s</string>
+    <string name="field_email">Email address</string>
+    <string name="field_password">Password</string>
+    <string name="action_signin">Sign in</string>
+    <string name="password_show">Show password</string>
+    <string name="password_hide">Hide password</string>
+    <string name="error_credentials">That email and password don\'t match. Check them and try again.</string>
+    <string name="error_enter_credentials">Enter your email and password.</string>
+    <string name="offline_title">You\'re offline</string>
+    <string name="offline_sub">Go online to start receiving jobs.</string>
+    <string name="action_go_online">Go online</string>
+    <string name="online_title">You\'re online</string>
+    <string name="online_sub">Waiting for jobs</string>
+    <string name="action_go_offline">Go offline</string>
+    <string name="online_toggle_cd">Online status</string>
+    <string name="offline_during_job">Finish your current job before going offline.</string>
+    <string name="loc_title">Share your location while you\'re online</string>
+    <string name="loc_body">BayCab uses your location to match you with jobs and to show riders where you are on a trip. While you\'re online it keeps working when the app is closed. It stops when you go offline.</string>
+    <string name="loc_bullet_1">Match you with nearby jobs</string>
+    <string name="loc_bullet_2">Show riders where you are on a trip</string>
+    <string name="loc_bullet_3">Keeps working when the app is closed, only while you\'re online</string>
+    <string name="loc_allow">Allow location</string>
+    <string name="loc_not_now">Not now</string>
+    <string name="loc_denied_title">Location is off</string>
+    <string name="loc_denied_body">You can\'t go online without location. BayCab needs it to match you with jobs, including when the app is closed. Turn it on in Settings.</string>
+    <string name="loc_open_settings">Open settings</string>
+    <string name="bg_title">Location when the app is closed</string>
+    <string name="bg_body">BayCab collects location data to match you with nearby jobs and to show riders where you are on a trip, even when the app is closed or not in use. This only happens while you are online and stops when you go offline.</string>
+    <string name="bg_notice">An ongoing notification says You are online while this is on.</string>
+    <string name="bg_next">Next, choose \"Allow all the time\" on the system screen.</string>
+    <string name="bg_continue">Continue</string>
+    <string name="bg_only_open">Only while the app is open</string>
+    <string name="bg_limited_banner">Location only updates while BayCab is open. Allow location all the time in Settings.</string>
+    <string name="bg_limited_action">Settings</string>
+    <string name="notif_online_channel">Online status</string>
+    <string name="notif_online_title">You are online</string>
+    <string name="notif_online_text">Sharing your location while you\'re online</string>
+    <string name="notif_action_offline">Go offline</string>
+    <string name="notif_permission_hint">Allow notifications so BayCab can show that you are online and alert you to new jobs.</string>
+    <string name="support_email" translatable="false">support@baycab.co.uk</string>
+    <string name="account_contact">Contact the BayCab office</string>
+    <string name="account_contact_body" formatted="true">Email %1$s</string>
+    <string name="account_title_driver">Account</string>
+    <string name="account_theme">Appearance</string>
+    <string name="account_theme_dark">Dark</string>
+    <string name="account_theme_light">Light</string>
+    <string name="account_theme_system">Same as phone</string>
+    <string name="account_location">Location access</string>
+    <string name="account_location_all">Allowed all the time</string>
+    <string name="account_privacy">Privacy policy</string>
+    <string name="account_delete">Delete account</string>
+    <string name="account_delete_sub">Remove your account and personal data</string>
+    <string name="offer_eyebrow">New job</string>
+    <string name="offer_fare">Est. fare</string>
+    <string name="offer_to_pickup">to pickup</string>
+    <string name="offer_trip">trip</string>
+    <string name="offer_seconds_left" formatted="true">%1$d s left</string>
+    <string name="action_accept">Accept</string>
+    <string name="action_decline">Decline</string>
+    <string name="offer_taken">That job was taken by another driver.</string>
+    <string name="offer_expired">That offer has expired.</string>
+    <string name="notif_channel_jobs">Job offers</string>
+    <string name="notif_offer_title" formatted="true">New job · %1$s</string>
+    <string name="notif_offer_body" formatted="true">%1$s → %2$s · %3$s to pickup</string>
+    <string name="status_heading_pickup">Heading to pickup</string>
+    <string name="status_at_pickup">At pickup</string>
+    <string name="status_on_trip">Passenger on board</string>
+    <string name="status_new_request">New request</string>
+    <string name="status_matching">Matching</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_updating">Updating</string>
+    <string name="action_open_maps">Open in Maps</string>
+    <string name="action_arrived">I\'ve arrived at pickup</string>
+    <string name="action_start_trip">Start trip</string>
+    <string name="action_complete_trip">Complete trip</string>
+    <string name="maps_not_found">No maps app found on this phone.</string>
+    <string name="maps_no_location">This address has no map location. Use the address shown.</string>
+    <string name="complete_dialog_title">Complete this trip?</string>
+    <string name="complete_dialog_body" formatted="true">Confirm the final fare of %1$s.</string>
+    <string name="complete_dialog_confirm">Complete trip</string>
+    <string name="complete_dialog_dismiss">Not yet</string>
+    <string name="earnings_title">Earnings</string>
+    <string name="earnings_today">Today</string>
+    <string name="earnings_week">This week</string>
+    <string name="earnings_trips">Trips</string>
+    <string name="earnings_empty_title">No earnings yet</string>
+    <string name="earnings_empty_body">Completed jobs appear here.</string>
+    <string name="history_title">Job history</string>
+    <string name="history_empty_title">No jobs yet</string>
+    <string name="history_empty_body">Jobs you complete appear here.</string>
+    <string name="jobs_empty_title">No jobs right now</string>
+    <string name="jobs_empty_body">New jobs appear here automatically.</string>
+    <string name="jobs_active">Active job</string>
+    <string name="jobs_offers">Offers</string>
+    <string name="jobs_recent">Recent</string>
+    <string name="label_pickup">Pickup</string>
+    <string name="label_dropoff">Drop-off</string>
+    <string name="trip_reference" formatted="true">Trip %1$d</string>
+    <string name="trip_title">Trip</string>
+    <string name="action_open_trip">Open</string>
+    <string name="trip_terminal" formatted="true">This trip is %1$s.</string>
+    <string name="error_offline_banner">No connection. You won\'t receive jobs until you\'re back online.</string>
+    <string name="error_generic_title">Couldn\'t load jobs</string>
+    <string name="error_generic_body">Check your connection and try again.</string>
+    <string name="error_server">Something went wrong. Try again later.</string>
+    <string name="action_retry">Try again</string>
+    <string name="nav_jobs">Jobs</string>
+    <string name="nav_earnings">Earnings</string>
+    <string name="nav_account">Account</string>
+    <string name="action_signout">Sign out</string>
+    <string name="signout_confirm_title">Sign out?</string>
+    <string name="signout_confirm_body">You\'ll go offline and stop receiving jobs.</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_refresh">Refresh</string>
+    <string name="cd_logout">Sign out</string>
+    <string name="hello_fallback">Driver</string>
+    <string name="hello_name" formatted="true">Hi, %1$s</string>
 </resources>

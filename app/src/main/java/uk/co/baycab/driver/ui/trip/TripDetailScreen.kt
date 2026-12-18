@@ -1,12 +1,13 @@
 package uk.co.baycab.driver.ui.trip
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -26,11 +27,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import uk.co.baycab.driver.R
+import uk.co.baycab.driver.domain.PlaceSummary
 import uk.co.baycab.driver.domain.TripStatus
 import uk.co.baycab.driver.domain.formatPence
 import uk.co.baycab.driver.domain.openExternalNavigation
+import uk.co.baycab.driver.domain.tripStatusLabelRes
 import uk.co.baycab.driver.ui.components.ErrorBanner
 import uk.co.baycab.driver.ui.components.TripStatusChip
 
@@ -41,15 +48,25 @@ fun TripDetailScreen(
     onBack: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val context = LocalContext.current
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(state.trip?.let { "Trip #${it.id}" } ?: "Trip") },
+                title = {
+                    Text(
+                        state.trip?.let { stringResource(R.string.trip_reference, it.id) }
+                            ?: stringResource(R.string.trip_title),
+                    )
+                },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        Icon(
+                            Icons.AutoMirrored.Outlined.ArrowBack,
+                            contentDescription = stringResource(R.string.cd_back),
+                        )
                     }
                 },
             )
@@ -76,19 +93,23 @@ fun TripDetailScreen(
             ErrorBanner(state.error, Modifier.fillMaxWidth())
             state.trip?.let { trip ->
                 TripStatusChip(state.status)
-                Text("Pickup", style = MaterialTheme.typography.labelLarge)
-                Text(state.pickup?.line ?: "—", style = MaterialTheme.typography.bodyLarge)
-                NavigateRow("Navigate to pickup", state.pickup) { lat, lng, label ->
-                    openExternalNavigation(context, lat, lng, label)
-                }
-                Spacer(Modifier.height(4.dp))
-                Text("Drop-off", style = MaterialTheme.typography.labelLarge)
-                Text(state.dropoff?.line ?: "—", style = MaterialTheme.typography.bodyLarge)
-                NavigateRow("Navigate to drop-off", state.dropoff) { lat, lng, label ->
-                    openExternalNavigation(context, lat, lng, label)
-                }
                 Text(
-                    "Fare est. ${formatPence(trip.estimatedFarePence)}",
+                    stringResource(R.string.label_pickup),
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Text(state.pickup?.line ?: "—", style = MaterialTheme.typography.bodyLarge)
+                NavigateRow(state.pickup)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    stringResource(R.string.label_dropoff),
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.semantics { heading() },
+                )
+                Text(state.dropoff?.line ?: "—", style = MaterialTheme.typography.bodyLarge)
+                NavigateRow(state.dropoff)
+                Text(
+                    "${stringResource(R.string.offer_fare)} ${formatPence(trip.estimatedFarePence)}",
                     style = MaterialTheme.typography.titleMedium,
                 )
 
@@ -98,29 +119,32 @@ fun TripDetailScreen(
                     onDecline = viewModel::decline,
                     onAdvance = viewModel::advanceStatus,
                 )
-            } ?: Text("Trip not found.", style = MaterialTheme.typography.bodyLarge)
+            } ?: Text(
+                stringResource(R.string.error_generic_title),
+                style = MaterialTheme.typography.bodyLarge,
+            )
         }
     }
 }
 
 @Composable
-private fun NavigateRow(
-    label: String,
-    place: uk.co.baycab.driver.domain.PlaceSummary?,
-    onNavigate: (Double, Double, String?) -> Unit,
-) {
+private fun NavigateRow(place: PlaceSummary?) {
+    val context = LocalContext.current
+    val mapsLabel = stringResource(R.string.action_open_maps)
     OutlinedButton(
         onClick = {
             val p = place
             if (p != null && p.hasCoordinates) {
-                onNavigate(p.lat!!, p.lng!!, p.line)
+                openExternalNavigation(context, p.lat!!, p.lng!!, p.line)
             }
         },
         enabled = place?.hasCoordinates == true,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp),
     ) {
         Icon(Icons.Outlined.Navigation, contentDescription = null)
-        Text(label, modifier = Modifier.padding(start = 8.dp))
+        Text(mapsLabel, modifier = Modifier.padding(start = 8.dp))
     }
 }
 
@@ -137,18 +161,43 @@ private fun ActionSection(
     }
     when {
         state.isOffer -> {
-            Button(onClick = onAccept, modifier = Modifier.fillMaxWidth()) { Text("Accept") }
+            Button(
+                onClick = onAccept,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp),
+            ) {
+                Text(stringResource(R.string.action_accept))
+            }
         }
         state.canDecline -> {
-            OutlinedButton(onClick = onDecline, modifier = Modifier.fillMaxWidth()) { Text("Decline assignment") }
+            OutlinedButton(
+                onClick = onDecline,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.action_decline))
+            }
         }
-        state.actionLabel != null && state.status != TripStatus.Completed && state.status != TripStatus.Cancelled -> {
-            Button(onClick = onAdvance, modifier = Modifier.fillMaxWidth()) {
-                Text(state.actionLabel!!)
+        state.actionLabelRes != null &&
+            state.status != TripStatus.Completed &&
+            state.status != TripStatus.Cancelled -> {
+            Button(
+                onClick = onAdvance,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp),
+            ) {
+                Text(stringResource(state.actionLabelRes!!))
             }
         }
         state.status.isTerminal -> {
-            Text("This trip is ${state.status.driverLabel.lowercase()}.")
+            val statusLabel = stringResource(tripStatusLabelRes(state.status))
+            Text(
+                stringResource(R.string.trip_terminal, statusLabel.lowercase()),
+                style = MaterialTheme.typography.bodyMedium,
+            )
         }
     }
 }
