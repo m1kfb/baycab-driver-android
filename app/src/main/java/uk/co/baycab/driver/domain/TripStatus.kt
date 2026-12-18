@@ -32,9 +32,9 @@ fun nextDriverTransition(status: TripStatus): TripStatus? = when (status) {
 fun tripStatusLabelRes(status: TripStatus): Int = when (status) {
     TripStatus.Requested -> R.string.status_new_request
     TripStatus.Matching -> R.string.status_matching
-    TripStatus.Assigned -> R.string.status_heading_pickup
-    TripStatus.EnRoute -> R.string.status_at_pickup
-    TripStatus.InProgress -> R.string.status_on_trip
+    TripStatus.Assigned -> R.string.status_assigned_active
+    TripStatus.EnRoute -> R.string.status_en_route_active
+    TripStatus.InProgress -> R.string.status_in_progress_active
     TripStatus.Completed -> R.string.status_completed
     TripStatus.Cancelled -> R.string.status_cancelled
     TripStatus.Unknown -> R.string.status_updating
@@ -42,8 +42,8 @@ fun tripStatusLabelRes(status: TripStatus): Int = when (status) {
 
 @StringRes
 fun driverActionLabelRes(status: TripStatus): Int? = when (status) {
-    TripStatus.Assigned -> R.string.action_arrived
-    TripStatus.EnRoute -> R.string.action_start_trip
+    TripStatus.Assigned -> R.string.action_on_my_way_pickup
+    TripStatus.EnRoute -> R.string.action_passenger_picked_up
     TripStatus.InProgress -> R.string.action_complete_trip
     else -> null
 }

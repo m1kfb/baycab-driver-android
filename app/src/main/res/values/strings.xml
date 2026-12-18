@@ -71,6 +71,12 @@
     <string name="status_heading_pickup">Heading to pickup</string>
     <string name="status_at_pickup">At pickup</string>
     <string name="status_on_trip">Passenger on board</string>
+    <!-- PR #2 trip status wording until Step 5 auto-transition / arrived sub-state -->
+    <string name="status_assigned_active">Assigned — head to pickup</string>
+    <string name="status_en_route_active">En route to pickup</string>
+    <string name="status_in_progress_active">Trip in progress</string>
+    <string name="action_on_my_way_pickup">On my way to pickup</string>
+    <string name="action_passenger_picked_up">Passenger picked up</string>
     <string name="status_new_request">New request</string>
     <string name="status_matching">Matching</string>
     <string name="status_completed">Completed</string>
@@ -97,6 +103,10 @@
     <string name="history_empty_body">Jobs you complete appear here.</string>
     <string name="jobs_empty_title">No jobs right now</string>
     <string name="jobs_empty_body">New jobs appear here automatically.</string>
+    <string name="jobs_active_empty_title">No active trip</string>
+    <string name="jobs_active_empty_body">New offers appear below.</string>
+    <string name="jobs_offers_empty_title">No open offers right now</string>
+    <string name="jobs_offers_empty_body">New jobs appear here automatically.</string>
     <string name="jobs_active">Active job</string>
     <string name="jobs_offers">Offers</string>
     <string name="jobs_recent">Recent</string>
@@ -105,7 +115,8 @@
     <string name="trip_reference" formatted="true">Trip %1$d</string>
     <string name="trip_title">Trip</string>
     <string name="action_open_trip">Open</string>
-    <string name="trip_terminal" formatted="true">This trip is %1$s.</string>
+    <string name="trip_terminal_complete">This trip is complete.</string>
+    <string name="trip_terminal_cancelled">This trip was cancelled.</string>
     <string name="error_offline_banner">No connection. You won\'t receive jobs until you\'re back online.</string>
     <string name="error_generic_title">Couldn\'t load jobs</string>
     <string name="error_generic_body">Check your connection and try again.</string>

@@ -29,6 +29,8 @@ data class TripDetailUiState(
         trip?.driverProfileId == driverProfileId && status == TripStatus.Assigned
     val nextTransition: TripStatus? get() = nextDriverTransition(status)
     val actionLabelRes: Int? get() = driverActionLabelRes(status)
+    val canAdvance: Boolean get() =
+        actionLabelRes != null && !status.isTerminal && !isOffer
     val pickup: PlaceSummary? get() = trip?.pickup?.let {
         PlaceSummary.from(it.address, it.postcode, it.lat, it.lng)
     }

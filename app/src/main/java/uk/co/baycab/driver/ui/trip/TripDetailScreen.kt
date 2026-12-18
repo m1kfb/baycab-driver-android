@@ -1,7 +1,6 @@
 package uk.co.baycab.driver.ui.trip
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -170,6 +169,24 @@ private fun ActionSection(
                 Text(stringResource(R.string.action_accept))
             }
         }
+        state.canDecline && state.canAdvance -> {
+            Button(
+                onClick = onAdvance,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp),
+            ) {
+                Text(stringResource(state.actionLabelRes!!))
+            }
+            OutlinedButton(
+                onClick = onDecline,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.action_decline))
+            }
+        }
         state.canDecline -> {
             OutlinedButton(
                 onClick = onDecline,
@@ -180,9 +197,7 @@ private fun ActionSection(
                 Text(stringResource(R.string.action_decline))
             }
         }
-        state.actionLabelRes != null &&
-            state.status != TripStatus.Completed &&
-            state.status != TripStatus.Cancelled -> {
+        state.canAdvance -> {
             Button(
                 onClick = onAdvance,
                 modifier = Modifier
@@ -193,11 +208,12 @@ private fun ActionSection(
             }
         }
         state.status.isTerminal -> {
-            val statusLabel = stringResource(tripStatusLabelRes(state.status))
-            Text(
-                stringResource(R.string.trip_terminal, statusLabel.lowercase()),
-                style = MaterialTheme.typography.bodyMedium,
-            )
+            val message = when (state.status) {
+                TripStatus.Completed -> stringResource(R.string.trip_terminal_complete)
+                TripStatus.Cancelled -> stringResource(R.string.trip_terminal_cancelled)
+                else -> stringResource(tripStatusLabelRes(state.status))
+            }
+            Text(message, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

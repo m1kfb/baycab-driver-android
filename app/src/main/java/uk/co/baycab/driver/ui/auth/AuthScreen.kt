@@ -39,10 +39,18 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import uk.co.baycab.driver.R
 import uk.co.baycab.driver.ui.components.ErrorBanner
+import uk.co.baycab.driver.ui.theme.BaySheetTheme
 import uk.co.baycab.driver.ui.theme.ScreenGradient
 
 @Composable
 fun AuthScreen(viewModel: AuthViewModel) {
+    BaySheetTheme {
+        AuthScreenContent(viewModel)
+    }
+}
+
+@Composable
+private fun AuthScreenContent(viewModel: AuthViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
     val supportEmail = stringResource(R.string.support_email)
@@ -62,7 +70,6 @@ fun AuthScreen(viewModel: AuthViewModel) {
             Text(
                 text = stringResource(R.string.auth_title),
                 style = MaterialTheme.typography.headlineLarge,
-                color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.semantics { heading() },
             )
             Spacer(Modifier.height(8.dp))

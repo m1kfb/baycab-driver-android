@@ -159,8 +159,8 @@ fun DispatchScreen(
                 if (state.activeTrips.isEmpty()) {
                     item {
                         EmptyHint(
-                            stringResource(R.string.jobs_empty_title),
-                            stringResource(R.string.jobs_empty_body),
+                            stringResource(R.string.jobs_active_empty_title),
+                            stringResource(R.string.jobs_active_empty_body),
                         )
                     }
                 } else {
@@ -172,8 +172,8 @@ fun DispatchScreen(
                 if (state.offers.isEmpty()) {
                     item {
                         EmptyHint(
-                            stringResource(R.string.jobs_empty_title),
-                            stringResource(R.string.jobs_empty_body),
+                            stringResource(R.string.jobs_offers_empty_title),
+                            stringResource(R.string.jobs_offers_empty_body),
                         )
                     }
                 } else {
