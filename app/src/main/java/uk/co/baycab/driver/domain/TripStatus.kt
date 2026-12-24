@@ -48,6 +48,20 @@ enum class TripStatus(val apiValue: String) {
     }
 }
 
+object DriverTripDetailActions {
+    fun canAcceptOffer(trip: TripDto): Boolean {
+        val status = TripStatus.from(trip.status)
+        return trip.driverProfileId == null &&
+            status in setOf(TripStatus.Requested, TripStatus.Matching)
+    }
+
+    fun canDeclineAssignment(trip: TripDto, driverProfileId: Long?): Boolean {
+        if (driverProfileId == null) return false
+        return trip.driverProfileId == driverProfileId &&
+            TripStatus.from(trip.status) == TripStatus.Assigned
+    }
+}
+
 fun formatPence(pence: Int?, currency: String? = "gbp"): String {
     if (pence == null) return "—"
     val abs = kotlin.math.abs(pence)

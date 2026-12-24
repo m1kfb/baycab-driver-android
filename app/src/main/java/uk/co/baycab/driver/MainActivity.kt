@@ -112,6 +112,9 @@ class MainActivity : ComponentActivity() {
                         arguments = listOf(navArgument("tripId") { type = NavType.LongType }),
                     ) { entry ->
                         val tripId = entry.arguments?.getLong("tripId") ?: return@composable
+                        val session by container.sessionStore.session.collectAsStateWithLifecycle(
+                            initialValue = PersistedSession(null, null, null, null, null, false),
+                        )
                         val vm: TripDetailViewModel = viewModel(
                             key = "trip-$tripId",
                             factory = simpleFactory {
@@ -121,6 +124,7 @@ class MainActivity : ComponentActivity() {
                         val state by vm.state.collectAsStateWithLifecycle()
                         TripDetailScreen(
                             state = state,
+                            currentDriverProfileId = session.driverProfileId,
                             onBack = { navController.popBackStack() },
                             onRefresh = vm::load,
                             onAccept = vm::accept,

@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import uk.co.baycab.driver.domain.DriverTripDetailActions
 import uk.co.baycab.driver.domain.TripStatus
 import uk.co.baycab.driver.domain.formatPence
 import uk.co.baycab.driver.ui.components.ErrorBanner
@@ -35,6 +36,7 @@ import uk.co.baycab.driver.ui.util.openExternalNavigation
 @Composable
 fun TripDetailScreen(
     state: TripDetailUiState,
+    currentDriverProfileId: Long?,
     onBack: () -> Unit,
     onRefresh: () -> Unit,
     onAccept: () -> Unit,
@@ -109,12 +111,12 @@ fun TripDetailScreen(
                         Text("Navigate to drop-off")
                     }
 
-                    val canAccept = trip.driverProfileId == null &&
-                        status in setOf(TripStatus.Requested, TripStatus.Matching)
-                    if (canAccept) {
+                    if (DriverTripDetailActions.canAcceptOffer(trip)) {
                         Button(onClick = onAccept, modifier = Modifier.fillMaxWidth(), enabled = !state.isWorking) {
                             Text("Accept trip")
                         }
+                    }
+                    if (DriverTripDetailActions.canDeclineAssignment(trip, currentDriverProfileId)) {
                         OutlinedButton(
                             onClick = onDecline,
                             modifier = Modifier.fillMaxWidth(),
