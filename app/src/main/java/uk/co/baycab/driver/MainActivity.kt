@@ -64,10 +64,6 @@ private fun DriverNav(container: AppContainer) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
 
-    LaunchedEffect(session?.token) {
-        container.authRepository.restoreToken(session?.token)
-    }
-
     LaunchedEffect(session?.isLoggedIn, currentRoute) {
         val loaded = session ?: return@LaunchedEffect
         val target = SessionAuthGate.redirectTarget(
@@ -77,7 +73,7 @@ private fun DriverNav(container: AppContainer) {
         )
         if (target != null) {
             navController.navigate(target) {
-                popUpTo(0) { inclusive = true }
+                popUpTo(navController.graph.id) { inclusive = true }
             }
         }
     }
@@ -94,6 +90,10 @@ private fun DriverNav(container: AppContainer) {
         }
         return
     }
+
+    // Before NavHost composes Home/Trip (and their ViewModels fire API calls), mirror the saved token
+    // into TokenProvider. LaunchedEffect runs too late — after the first composition frame.
+    container.authRepository.restoreToken(currentSession.token)
 
     NavHost(
         navController = navController,
@@ -121,7 +121,7 @@ private fun DriverNav(container: AppContainer) {
                     scope.launch {
                         container.authRepository.logout()
                         navController.navigate(SessionAuthGate.ROUTE_LOGIN) {
-                            popUpTo(0) { inclusive = true }
+                            popUpTo(navController.graph.id) { inclusive = true }
                         }
                     }
                 },
