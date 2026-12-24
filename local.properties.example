@@ -1,0 +1,7 @@
+# Copy to local.properties (git-ignored) and adjust paths for your machine.
+sdk.dir=/path/to/Android/sdk
+
+# Optional API overrides (trailing slash required)
+# API_BASE_URL_LOCAL=http://10.0.2.2:8000/
+# API_BASE_URL_TESTING=https://baycab.previewmysite.uk/
+# API_BASE_URL_PROD=https://baycab.uk/
