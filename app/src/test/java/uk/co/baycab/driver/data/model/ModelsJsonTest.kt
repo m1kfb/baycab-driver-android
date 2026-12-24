@@ -58,6 +58,25 @@ class ModelsJsonTest {
     }
 
     @Test
+    fun transitionRequestOmitsNullFinalFarePence() {
+        val encoded = json.encodeToString(
+            TransitionRequest.serializer(),
+            TransitionRequest(status = "completed"),
+        )
+        assertTrue(encoded.contains("\"status\":\"completed\""))
+        assertTrue(!encoded.contains("final_fare_pence"))
+    }
+
+    @Test
+    fun transitionRequestEncodesNonNegativeFinalFarePence() {
+        val encoded = json.encodeToString(
+            TransitionRequest.serializer(),
+            TransitionRequest(status = "completed", finalFarePence = 1850),
+        )
+        assertTrue(encoded.contains("\"final_fare_pence\":1850"))
+    }
+
+    @Test
     fun decodesPresenceEnvelope() {
         val body = """
             { "data": { "id": 9, "is_online": true, "team_id": 2 } }

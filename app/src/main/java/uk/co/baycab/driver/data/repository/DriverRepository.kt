@@ -48,8 +48,11 @@ class DriverRepository(
         api.declineTrip(id).data
     }.mapApiFailures()
 
-    suspend fun transitionTrip(id: Long, status: TripStatus, finalFarePence: Int? = null): Result<TripDto> =
-        runCatching {
+    suspend fun transitionTrip(id: Long, status: TripStatus, finalFarePence: Int? = null): Result<TripDto> {
+        if (finalFarePence != null && finalFarePence < 0) {
+            return Result.failure(ApiException("Final fare must be zero or greater."))
+        }
+        return runCatching {
             api.transitionTrip(
                 id,
                 TransitionRequest(
@@ -58,4 +61,5 @@ class DriverRepository(
                 ),
             ).data
         }.mapApiFailures()
+    }
 }

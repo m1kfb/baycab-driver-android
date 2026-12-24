@@ -5,6 +5,7 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -91,5 +92,58 @@ class DriverRepositoryTest {
         val recorded = server.takeRequest()
         assertEquals("/api/v1/driver/trips/9/transition", recorded.path)
         assertTrue(recorded.body.readUtf8().contains("\"status\":\"en_route\""))
+    }
+
+    @Test
+    fun transitionPostsFinalFarePenceWhenProvided() = runBlocking {
+        server.enqueue(
+            MockResponse()
+                .setResponseCode(200)
+                .setBody("""{ "data": { "id": 9, "status": "completed", "events": [] } }"""),
+        )
+
+        repository.transitionTrip(
+            9,
+            uk.co.baycab.driver.domain.TripStatus.Completed,
+            finalFarePence = 2200,
+        ).getOrThrow()
+
+        val body = server.takeRequest().body.readUtf8()
+        assertTrue(body.contains("\"status\":\"completed\""))
+        assertTrue(body.contains("\"final_fare_pence\":2200"))
+    }
+
+    @Test
+    fun transitionRejectsNegativeFinalFarePenceLocally() = runBlocking {
+        val result = repository.transitionTrip(
+            9,
+            uk.co.baycab.driver.domain.TripStatus.Completed,
+            finalFarePence = -1,
+        )
+        assertFalse(result.isSuccess)
+        assertEquals("Final fare must be zero or greater.", result.exceptionOrNull()?.message)
+        assertEquals(0, server.requestCount)
+    }
+
+    @Test
+    fun acceptTripSurfacesStripeConnectValidationMessage() = runBlocking {
+        val stripeMessage =
+            "This operator's Stripe Connect payouts are not enabled yet. Complete Connect onboarding before accepting or assigning trips."
+        server.enqueue(
+            MockResponse()
+                .setResponseCode(422)
+                .setBody(
+                    """
+                    {
+                      "message": "$stripeMessage",
+                      "errors": { "stripe_connect": ["$stripeMessage"] }
+                    }
+                    """.trimIndent(),
+                ),
+        )
+
+        val result = repository.acceptTrip(9)
+        assertFalse(result.isSuccess)
+        assertEquals(stripeMessage, result.exceptionOrNull()?.message)
     }
 }

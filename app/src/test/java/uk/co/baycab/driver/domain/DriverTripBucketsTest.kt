@@ -2,6 +2,7 @@ package uk.co.baycab.driver.domain
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import uk.co.baycab.driver.data.model.PlaceDto
 import uk.co.baycab.driver.data.model.TripDto
@@ -21,6 +22,20 @@ class DriverTripBucketsTest {
 
         assertEquals(1, buckets.offers.size)
         assertEquals(2L, buckets.activeTrip?.id)
+        assertEquals(1, buckets.recent.size)
+    }
+
+    @Test
+    fun handlesAssignedTripsOnlyWhenOffersHiddenByBackend() {
+        val trips = listOf(
+            trip(id = 10, status = "assigned", driverProfileId = driverId),
+            trip(id = 11, status = "completed", driverProfileId = driverId),
+        )
+
+        val buckets = DriverTripBuckets.from(trips, driverId)
+
+        assertTrue(buckets.offers.isEmpty())
+        assertEquals(10L, buckets.activeTrip?.id)
         assertEquals(1, buckets.recent.size)
     }
 
