@@ -1,25 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon foreground. Geometry is the website BayCabMark (BayCabMark.vue, viewBox 40): two wave strokes + roof-light dot, stroke 2.4, round caps, scaled into the 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#E8A838"
-        android:pathData="M28,58 L34,46 L74,46 L80,58 L80,70 L28,70 Z" />
-    <path
-        android:fillColor="#F4E4C1"
-        android:pathData="M38,46 L42,38 L66,38 L70,46 Z" />
-    <path
-        android:fillColor="#08252F"
-        android:pathData="M38,70 a7,7 0 1,0 0.1,0 Z" />
-    <path
-        android:fillColor="#08252F"
-        android:pathData="M70,70 a7,7 0 1,0 0.1,0 Z" />
-    <path
-        android:fillColor="#1A7A7A"
-        android:pathData="M48,34 h12 v4 h-12 z" />
-    <path
-        android:fillColor="#1A7A7A"
-        android:pathData="M52,28 h4 v6 h-4 z" />
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <group android:scaleX="1.85" android:scaleY="1.85" android:translateX="9.15" android:translateY="11.31">
+    <path android:pathData="M11 25.5c3.2-1.8 5.4-4.4 8.8-4.4 2.6 0 4.1 1.2 6.2 1.2 2.4 0 3.8-1.1 5-2.3" android:strokeColor="#34E87C" android:strokeWidth="2.4" android:strokeLineCap="round" android:fillColor="#00000000"/>
+    <path android:pathData="M11 19.2c3.2-1.8 5.4-4.4 8.8-4.4 2.6 0 4.1 1.2 6.2 1.2 2.4 0 3.8-1.1 5-2.3" android:strokeColor="#34E87C" android:strokeWidth="2.4" android:strokeLineCap="round" android:fillColor="#00000000"/>
+    <path android:pathData="M25.3,12.2a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0Z" android:fillColor="#34E87C"/>
+  </group>
+  <!-- NEW: driver treatment = ink background + lime mark + small lime "D" badge (Figtree ExtraBold glyph outline) -->
+  <path android:fillColor="#34E87C" android:pathData="M62.5,74a10.5,10.5 0 1,0 21,0a10.5,10.5 0 1,0 -21,0Z"/>
+  <group android:translateX="73" android:translateY="74" android:scaleX="0.0125" android:scaleY="0.0125">
+    <path android:fillColor="#07140F" android:pathData="M-303.5 350V-350H-74.5Q36.5 -350 122 -305Q207.5 -260 255.5 -181.5Q303.5 -103 303.5 0Q303.5 102 255.5 181Q207.5 260 122 305Q36.5 350 -74.5 350ZM-142.5 198H-74.5Q-28.5 198 10.5 183.5Q49.5 169 78.5 142.5Q107.5 116 123.5 79.5Q139.5 43 139.5 0Q139.5 -43 123.5 -79.5Q107.5 -116 78.5 -142.5Q49.5 -169 10.5 -183.5Q-28.5 -198 -74.5 -198H-142.5Z"/>
+  </group>
 </vector>

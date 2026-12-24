@@ -1,57 +1,132 @@
 package uk.co.baycab.driver.ui.theme
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
-private val LightColors = lightColorScheme(
-    primary = BayTeal,
-    onPrimary = BaySand,
-    secondary = BayAmber,
-    onSecondary = BayInk,
-    background = BaySand,
+private val DriverLightColors = lightColorScheme(
+    primary = BayGreenDeep,
+    onPrimary = BayWhite,
+    primaryContainer = BayBorderLight,
+    onPrimaryContainer = BayInk,
+    secondary = BayForest,
+    onSecondary = BayWhite,
+    secondaryContainer = BayBorderLight,
+    onSecondaryContainer = BayInk,
+    tertiary = BayLime,
+    onTertiary = BayInk,
+    tertiaryContainer = BayForest,
+    onTertiaryContainer = BayLime,
+    error = BayErrorLight,
+    onError = BayWhite,
+    errorContainer = BayErrorContainerLight,
+    onErrorContainer = BayOnErrorContainerLight,
+    background = BayMist,
     onBackground = BayInk,
-    surface = BaySand,
+    surface = BayMist,
     onSurface = BayInk,
-    error = BayDanger,
+    surfaceVariant = BayBorderLight,
+    onSurfaceVariant = BayMutedOnLight,
+    outline = BayOutlineLight,
+    outlineVariant = BayBorderLight,
+    scrim = BayInk,
+    inverseSurface = BayForest,
+    inverseOnSurface = BayWhite,
+    inversePrimary = BayLime,
+    surfaceTint = Color.Transparent,
+    surfaceBright = BayWhite,
+    surfaceDim = BayBorderLight,
+    surfaceContainerLowest = BayWhite,
+    surfaceContainerLow = BaySurfaceLow,
+    surfaceContainer = BayWhite,
+    surfaceContainerHigh = BayWhite,
+    surfaceContainerHighest = BayWhite,
 )
 
-private val DarkColors = darkColorScheme(
-    primary = BayMist,
+private val DriverDarkColors = darkColorScheme(
+    primary = BayLime,
     onPrimary = BayInk,
-    secondary = BayAmber,
+    primaryContainer = BayMoss,
+    onPrimaryContainer = BayMist,
+    secondary = BayMuted,
     onSecondary = BayInk,
+    secondaryContainer = BayBorderDark,
+    onSecondaryContainer = BayWhite,
+    tertiary = BayWhite,
+    onTertiary = BayInk,
+    tertiaryContainer = BayForest,
+    onTertiaryContainer = BayLime,
+    error = BayErrorDark,
+    onError = BayInk,
+    errorContainer = BayErrorContainerDark,
+    onErrorContainer = BayOnErrorContainerDark,
     background = BayInk,
-    onBackground = BaySand,
-    surface = BayNavy,
-    onSurface = BaySand,
-    error = BayDanger,
+    onBackground = BayWhite,
+    surface = BayInk,
+    onSurface = BayWhite,
+    surfaceVariant = BayMoss,
+    onSurfaceVariant = BayMuted,
+    outline = BayOutlineDark,
+    outlineVariant = BayBorderDark,
+    scrim = BayInk,
+    inverseSurface = BayMist,
+    inverseOnSurface = BayInk,
+    inversePrimary = BayGreenDeep,
+    surfaceTint = Color.Transparent,
+    surfaceBright = BayMoss,
+    surfaceDim = BayInk,
+    surfaceContainerLowest = BayInk,
+    surfaceContainerLow = BayForest,
+    surfaceContainer = BayForest,
+    surfaceContainerHigh = BayMoss,
+    surfaceContainerHighest = BayForest,
 )
+
+val BayShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+)
+
+/** The driver app is dark-first (night driving, glanceable). Light is available as a user setting. */
+enum class DriverThemeMode { Dark, Light, System }
 
 @Composable
-fun BayCabDriverTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false,
+fun BayCabTheme(
+    themeMode: DriverThemeMode = DriverThemeMode.Dark,
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-        darkTheme -> DarkColors
-        else -> LightColors
+    val dark = when (themeMode) {
+        DriverThemeMode.Dark -> true
+        DriverThemeMode.Light -> false
+        DriverThemeMode.System -> isSystemInDarkTheme()
     }
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content,
-    )
+    CompositionLocalProvider(LocalBayColors provides if (dark) BayExtendedDark else BayExtendedLight) {
+        MaterialTheme(
+            colorScheme = if (dark) DriverDarkColors else DriverLightColors,
+            typography = BayTypography,
+            shapes = BayShapes,
+            content = content,
+        )
+    }
 }
+
+/** Back-compat entry point used by MainActivity and legacy call sites. */
+@Composable
+fun BayCabDriverTheme(content: @Composable () -> Unit) = BayCabTheme(content = content)
+
+/**
+ * The booking and live-trip bottom sheets are forest in BOTH light and dark mode (as the website's booking card).
+ * Wrap the sheet's content in this so M3 components inside get the dark scheme (lime primary buttons, white text).
+ */
+@Composable
+fun BaySheetTheme(content: @Composable () -> Unit) = BayCabTheme(themeMode = DriverThemeMode.Dark, content = content)
