@@ -12,6 +12,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.ui.Alignment
@@ -93,7 +94,11 @@ private fun DriverNav(container: AppContainer) {
 
     // Before NavHost composes Home/Trip (and their ViewModels fire API calls), mirror the saved token
     // into TokenProvider. LaunchedEffect runs too late — after the first composition frame.
-    container.authRepository.restoreToken(currentSession.token)
+    // Only when the persisted token changes — avoid overwriting a fresh login token on recomposition.
+    remember(currentSession.token) {
+        container.authRepository.restoreToken(currentSession.token)
+        true
+    }
 
     NavHost(
         navController = navController,
